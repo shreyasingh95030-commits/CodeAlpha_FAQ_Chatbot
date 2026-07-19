@@ -75,3 +75,24 @@ Edit `data/faqs.json` — each entry is `{"category": "...", "question": "...", 
 No code changes are needed; the app reloads the file on each start.
 
 If answers feel too eager or too hesitant, tune `CONFIDENCE_THRESHOLD` in `config.py`.
+
+##Explaination for video brief
+"Hi, I'd like to walk you through my project — an FAQ chatbot for an e-commerce store, built as part of my Artificial Intelligence internship at CodeAlpha.
+
+The goal of this project is simple: most customer support questions are repetitive — things like 'how do I return an item' or 'where's my order.' Instead of making users wait for a human agent, this chatbot answers these instantly, using natural language processing.
+
+I started by collecting around 50 frequently asked questions and answers, organized into categories like Orders, Shipping, Returns, Payments, Accounts, and Discounts — basically everything a typical online shopper might ask.
+
+Now, here's how the chatbot actually understands a question. First, it cleans and preprocesses the text using a library called NLTK — it converts everything to lowercase, removes punctuation, filters out common filler words like 'is' and 'the,' and reduces words to their base form. So 'orders' becomes 'order,' for example.
+
+Next, it uses a technique called TF-IDF combined with cosine similarity — this is a standard method in NLP that converts text into numbers and measures how similar two questions are. The chatbot compares the user's question against all the FAQ questions and picks the closest one.
+
+One challenge I ran into was that users don't always phrase things the same way — someone might type 'where's my package' instead of 'track my order.' So I added multiple alternate phrasings for each FAQ, almost like teaching the bot different ways people ask the same thing. This significantly improved accuracy.
+
+I also added a confidence threshold — if the bot isn't confident about a match, instead of guessing incorrectly, it honestly says, 'I'm not sure, could you rephrase?' and suggests a few sample questions.
+
+For the interface, I built a clean, simple chat window — like a real messaging app — using Flask for the backend, and HTML, CSS, and JavaScript for the frontend.
+
+Overall, this project demonstrates how classic NLP techniques — without needing heavy deep learning models — can be used to build a practical, accurate, and user-friendly chatbot."
+
+
