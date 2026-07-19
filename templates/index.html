@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShopBot Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="chat-app">
+    <header class="chat-header">
+      <div class="bot-identity">
+        <div class="avatar" aria-hidden="true">🛍️</div>
+        <div class="bot-text">
+          <h1>ShopBot Assistant</h1>
+          <p class="status"><span class="status-dot" aria-hidden="true"></span>Online &middot; FAQ Helper</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="chat-window" id="chat-window" role="log" aria-live="polite" aria-label="Conversation">
+      <!-- messages are appended here by script.js -->
+    </main>
+
+    <div class="suggestions-row" id="suggestions-row" aria-label="Suggested questions"></div>
+
+    <form class="chat-input-row" id="chat-form" autocomplete="off">
+      <label for="chat-input" class="visually-hidden">Type your question</label>
+      <input
+        type="text"
+        id="chat-input"
+        name="message"
+        placeholder="Ask about orders, shipping, returns, payments..."
+        maxlength="300"
+        required
+      />
+      <button type="submit" id="send-button" aria-label="Send message">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path fill="currentColor" d="M2 21l21-9L2 3v7l15 2-15 2z" />
+        </svg>
+      </button>
+    </form>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
